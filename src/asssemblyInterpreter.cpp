@@ -197,8 +197,8 @@ void Interpreter::run()
                 {
                     int firstVal = stack.top(); stack.pop();
                     int secondVal = stack.top(); stack.pop();
-                    stack.push(secondVal);
                     stack.push(firstVal);
+                    stack.push(secondVal);
                 }
                 break;
             case JMP:
@@ -217,7 +217,7 @@ void Interpreter::run()
                         // check number of operands, or operand types
                         std::string label = instr.operands[0].value;
                         size_t nextPC = labelToAddress_[label];
-                        std::cout << "[" << label << "jumps to nextPC: " << nextPC << std::endl;
+                        std::cout << "[" << label << "] jumps to nextPC: " << nextPC << std::endl;
                         programCounter = nextPC;
                         jumped = true;
                     }
